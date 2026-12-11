@@ -17,7 +17,7 @@ No account, no upload, no watermark. Uploaded photos never leave the device.
   - *Picture inside a QR code* — a blurred full pattern sits behind the dots.
 - **Live controls** — QR block size / scannability (0–100) and picture zoom (0.2×–1.8×).
 - **Exports** — 666×666 PNG, 4000×4000 PNG, and a self-contained SVG with the image embedded.
-- **Built-in art** — six generated presets, or upload your own image (max 10 MB).
+- **Built-in pictures** — eight curated photos, or upload your own image (max 10 MB).
 - **Safe limits** — over-capacity content is rejected with a clear message; oversized bulk lines are flagged and disabled.
 
 ## How it works
@@ -69,6 +69,7 @@ Outputs were generated and decoded locally with [zxing-cpp](https://github.com/z
 ## Credits
 
 - QR encoding: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase (MIT), vendored in `vendor/`.
+- Example photos: Unsplash contributors, served via [Picsum](https://picsum.photos/). Author and source links are in [`assets/pictures/CREDITS.json`](assets/pictures/CREDITS.json).
 - Product inspiration: [pictureqrcode.com](https://pictureqrcode.com/). PhotoQR is an independent project, not affiliated with Picture QR Code.
 
 ## Analysis

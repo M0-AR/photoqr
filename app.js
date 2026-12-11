@@ -48,105 +48,28 @@
     urlError: $("#url-error")
   };
 
-  /* ---------- seeded art presets ---------- */
-
-  function mulberry32(seed) {
-    return function () {
-      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
-      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
+  /* ---------- picture presets ---------- */
 
   const PRESETS = [
-    { name: "Sunset", draw: (ctx, s) => {
-      const g = ctx.createLinearGradient(0, 0, 0, s);
-      g.addColorStop(0, "#2b1055"); g.addColorStop(0.55, "#c33764"); g.addColorStop(1, "#ffb347");
-      ctx.fillStyle = g; ctx.fillRect(0, 0, s, s);
-      ctx.fillStyle = "#ffd166";
-      ctx.beginPath(); ctx.arc(s * 0.62, s * 0.42, s * 0.2, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#1b1035";
-      ctx.beginPath(); ctx.moveTo(0, s); ctx.lineTo(0, s * 0.78); ctx.quadraticCurveTo(s * 0.3, s * 0.6, s * 0.55, s * 0.82);
-      ctx.quadraticCurveTo(s * 0.8, s * 0.98, s, s * 0.8); ctx.lineTo(s, s); ctx.fill();
-    }},
-    { name: "Orbits", draw: (ctx, s) => {
-      ctx.fillStyle = "#0b1d33"; ctx.fillRect(0, 0, s, s);
-      const cols = ["#ff6b6b", "#ffd93d", "#6bcB77", "#4d96ff", "#c77dff"];
-      for (let i = 5; i >= 1; i--) {
-        ctx.strokeStyle = cols[i % cols.length];
-        ctx.lineWidth = s * 0.012;
-        ctx.beginPath(); ctx.arc(s / 2, s / 2, s * 0.08 * i, 0, Math.PI * 2); ctx.stroke();
-      }
-      ctx.fillStyle = "#fff";
-      ctx.beginPath(); ctx.arc(s / 2, s / 2, s * 0.045, 0, Math.PI * 2); ctx.fill();
-      const rnd = mulberry32(7);
-      for (let i = 0; i < 26; i++) {
-        ctx.globalAlpha = 0.5 + rnd() * 0.5;
-        ctx.fillStyle = cols[Math.floor(rnd() * cols.length)];
-        ctx.beginPath(); ctx.arc(rnd() * s, rnd() * s, s * (0.004 + rnd() * 0.01), 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    }},
-    { name: "Mosaic", draw: (ctx, s) => {
-      const rnd = mulberry32(42);
-      const cols = ["#264653", "#2a9d8f", "#e9c46a", "#f4a261", "#e76f51", "#8338ec"];
-      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, s, s);
-      const n = 8, m = s / n;
-      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-        ctx.fillStyle = cols[Math.floor(rnd() * cols.length)];
-        ctx.fillRect(x * m + m * 0.06, y * m + m * 0.06, m * 0.88, m * 0.88);
-      }
-    }},
-    { name: "Waves", draw: (ctx, s) => {
-      ctx.fillStyle = "#f1f7ff"; ctx.fillRect(0, 0, s, s);
-      const cols = ["#90caf9", "#64b5f6", "#42a5f5", "#2196f3", "#1e88e5", "#1565c0"];
-      for (let i = 0; i < 7; i++) {
-        ctx.fillStyle = cols[i % cols.length];
-        ctx.beginPath();
-        ctx.moveTo(0, s);
-        for (let x = 0; x <= s; x += 6) {
-          const y = s * (0.36 + i * 0.07) + Math.sin((x / s) * Math.PI * (2 + i * 0.4) + i) * s * 0.06;
-          ctx.lineTo(x, y);
-        }
-        ctx.lineTo(s, s); ctx.fill();
-      }
-    }},
-    { name: "Bubbles", draw: (ctx, s) => {
-      const g = ctx.createLinearGradient(0, 0, s, s);
-      g.addColorStop(0, "#ffe29f"); g.addColorStop(1, "#ff719a");
-      ctx.fillStyle = g; ctx.fillRect(0, 0, s, s);
-      const rnd = mulberry32(13);
-      for (let i = 0; i < 30; i++) {
-        ctx.fillStyle = "rgba(255,255,255," + (0.1 + rnd() * 0.35).toFixed(2) + ")";
-        ctx.beginPath(); ctx.arc(rnd() * s, rnd() * s, s * (0.02 + rnd() * 0.09), 0, Math.PI * 2); ctx.fill();
-      }
-    }},
-    { name: "Forest", draw: (ctx, s) => {
-      ctx.fillStyle = "#0f2d1f"; ctx.fillRect(0, 0, s, s);
-      const rnd = mulberry32(99);
-      const cols = ["#1b4332", "#2d6a4f", "#40916c", "#74c69d", "#95d5b2"];
-      for (let i = 0; i < 14; i++) {
-        const x = rnd() * s, w = s * (0.06 + rnd() * 0.1), h = s * (0.2 + rnd() * 0.5);
-        ctx.fillStyle = cols[Math.floor(rnd() * cols.length)];
-        ctx.beginPath(); ctx.moveTo(x, s - h); ctx.lineTo(x - w, s); ctx.lineTo(x + w, s); ctx.fill();
-      }
-      ctx.fillStyle = "rgba(255,255,255,.85)";
-      for (let i = 0; i < 40; i++) ctx.fillRect(rnd() * s, rnd() * s * 0.7, 2, 2);
-    }}
+    { name: "Mountain Lake", src: "assets/pictures/mountain-lake.jpg" },
+    { name: "Berry Bowl", src: "assets/pictures/berry-bowl.jpg" },
+    { name: "Autumn Tree", src: "assets/pictures/autumn-tree.jpg" },
+    { name: "Desert Night", src: "assets/pictures/desert-night.jpg" },
+    { name: "Flatiron", src: "assets/pictures/flatiron.jpg" },
+    { name: "Coffee", src: "assets/pictures/coffee.jpg" },
+    { name: "Surfer", src: "assets/pictures/surfer.jpg" },
+    { name: "Forest Path", src: "assets/pictures/forest-path.jpg" }
   ];
 
-  function presetCanvases() {
-    return PRESETS.map((p) => {
-      const c = document.createElement("canvas");
-      c.width = c.height = 900;
-      const ctx = c.getContext("2d");
-      p.draw(ctx, 900);
-      return c;
+  const presetSources = PRESETS.map((preset) => {
+    const img = new Image();
+    img.decoding = "async";
+    img.src = preset.src;
+    img.addEventListener("load", () => {
+      if (currentPhoto() === img) scheduleRender();
     });
-  }
-
-  const presetSources = presetCanvases();
+    return img;
+  });
 
   function buildPresetButtons() {
     presetSources.forEach((src, i) => {
@@ -155,10 +78,11 @@
       btn.className = "preset" + (i === state.presetIndex ? " is-active" : "");
       btn.title = PRESETS[i].name;
       btn.setAttribute("aria-label", "Use " + PRESETS[i].name + " picture");
-      const c = document.createElement("canvas");
-      c.width = c.height = 96;
-      c.getContext("2d").drawImage(src, 0, 0, 96, 96);
-      btn.appendChild(c);
+      const img = document.createElement("img");
+      img.src = PRESETS[i].src;
+      img.alt = "";
+      img.draggable = false;
+      btn.appendChild(img);
       btn.addEventListener("click", () => {
         state.photo = null;
         state.presetIndex = i;
@@ -172,7 +96,7 @@
   }
 
   function currentPhoto() {
-    return state.photo || presetSources[state.presetIndex];
+    return state.photo || presetSources[state.presetIndex] || null;
   }
 
   /* ---------- payload builders ---------- */
@@ -312,8 +236,9 @@
   }
 
   function drawCover(ctx, img, x, y, w, h, zoom) {
-    const iw = img.width || img.naturalWidth;
-    const ih = img.height || img.naturalHeight;
+    const iw = img.naturalWidth || img.width;
+    const ih = img.naturalHeight || img.height;
+    if (!iw || !ih) return;
     const base = Math.max(w / iw, h / ih) * (zoom || 1);
     const dw = iw * base, dh = ih * base;
     ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
@@ -416,8 +341,9 @@
 
   function photoDataUrl(photo) {
     const max = 1200;
-    const iw = photo.width || photo.naturalWidth;
-    const ih = photo.height || photo.naturalHeight;
+    const iw = photo.naturalWidth || photo.width;
+    const ih = photo.naturalHeight || photo.height;
+    if (!iw || !ih) return "";
     const side = Math.min(max, Math.max(iw, ih));
     const c = document.createElement("canvas");
     c.width = Math.max(1, Math.round(iw * (side / Math.max(iw, ih))));
