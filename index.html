@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhotoQR — picture QR code generator</title>
+  <meta name="description" content="Turn any picture into a scannable QR code. Runs entirely in your browser.">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f0b400'/%3E%3Cg fill='%23212529'%3E%3Crect x='5' y='5' width='8' height='8' rx='1'/%3E%3Crect x='19' y='5' width='8' height='8' rx='1'/%3E%3Crect x='5' y='19' width='8' height='8' rx='1'/%3E%3Crect x='15' y='15' width='4' height='4'/%3E%3Crect x='23' y='23' width='4' height='4'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="34" height="34"><rect width="32" height="32" rx="7" fill="#f0b400"/><g fill="#212529"><rect x="5" y="5" width="8" height="8" rx="1"/><rect x="19" y="5" width="8" height="8" rx="1"/><rect x="5" y="19" width="8" height="8" rx="1"/><rect x="15" y="15" width="4" height="4"/><rect x="23" y="23" width="4" height="4"/></g></svg>
+        </span>
+        <span class="brand-text">
+          <strong>PhotoQR</strong>
+          <small>The fancy QR code generator</small>
+        </span>
+      </a>
+      <nav class="header-nav">
+        <a href="#create" class="nav-cta">Create QR Code</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="create">
+    <h1>Create a Picture QR Code</h1>
+    <p class="lede">Pick a link, choose a picture, and the code is woven into it. Everything is generated on your device — your picture is never uploaded.</p>
+
+    <div class="layout">
+      <section class="form-col" aria-label="QR code settings">
+        <div class="tabs" role="tablist" aria-label="Code type">
+          <button class="tab is-active" role="tab" data-type="url">URL</button>
+          <button class="tab" role="tab" data-type="text">Text</button>
+          <button class="tab" role="tab" data-type="email">Email</button>
+          <button class="tab" role="tab" data-type="phone">Phone</button>
+          <button class="tab" role="tab" data-type="sms">SMS</button>
+          <button class="tab" role="tab" data-type="wifi">WiFi</button>
+          <button class="tab" role="tab" data-type="vcard">vCard</button>
+          <button class="tab" role="tab" data-type="bulk">Bulk</button>
+        </div>
+
+        <div class="card type-fields">
+          <div class="field-group" data-for="url">
+            <label for="url">URL:</label>
+            <input id="url" type="url" inputmode="url" placeholder="https://example.com" value="https://example.com" autocomplete="off">
+            <p class="error" id="url-error" hidden></p>
+          </div>
+
+          <div class="field-group" data-for="text" hidden>
+            <label for="text">Text:</label>
+            <textarea id="text" rows="4" placeholder="Any text you like"></textarea>
+          </div>
+
+          <div class="field-group" data-for="email" hidden>
+            <label for="email-to">Email:</label>
+            <input id="email-to" type="email" placeholder="hello@example.com" autocomplete="off">
+            <label for="email-subject">Subject (optional):</label>
+            <input id="email-subject" type="text" autocomplete="off">
+            <label for="email-message">Message (optional):</label>
+            <textarea id="email-message" rows="3"></textarea>
+          </div>
+
+          <div class="field-group" data-for="phone" hidden>
+            <label for="phone">Phone Number:</label>
+            <input id="phone" type="tel" placeholder="+41 79 123 45 67" autocomplete="off">
+          </div>
+
+          <div class="field-group" data-for="sms" hidden>
+            <label for="sms-phone">Phone Number:</label>
+            <input id="sms-phone" type="tel" placeholder="+41 79 123 45 67" autocomplete="off">
+            <label for="sms-message">Message (optional):</label>
+            <textarea id="sms-message" rows="3"></textarea>
+          </div>
+
+          <div class="field-group" data-for="wifi" hidden>
+            <label for="wifi-ssid">SSID:</label>
+            <input id="wifi-ssid" type="text" autocomplete="off">
+            <label for="wifi-encryption">Encryption:</label>
+            <select id="wifi-encryption">
+              <option value="WPA">WPA</option>
+              <option value="WEP">WEP</option>
+              <option value="nopass">None</option>
+            </select>
+            <label for="wifi-password">Password:</label>
+            <input id="wifi-password" type="text" autocomplete="off">
+            <label class="check"><input id="wifi-hidden" type="checkbox"> Hidden Network</label>
+          </div>
+
+          <div class="field-group" data-for="vcard" hidden>
+            <div class="grid-2">
+              <div><label for="vc-first">First Name:</label><input id="vc-first" type="text" autocomplete="off"></div>
+              <div><label for="vc-last">Last Name:</label><input id="vc-last" type="text" autocomplete="off"></div>
+              <div><label for="vc-org">Organization:</label><input id="vc-org" type="text" autocomplete="off"></div>
+              <div><label for="vc-title">Title:</label><input id="vc-title" type="text" autocomplete="off"></div>
+              <div><label for="vc-phone">Phone Number:</label><input id="vc-phone" type="tel" autocomplete="off"></div>
+              <div><label for="vc-email">Email:</label><input id="vc-email" type="email" autocomplete="off"></div>
+              <div><label for="vc-street">Street Address:</label><input id="vc-street" type="text" autocomplete="off"></div>
+              <div><label for="vc-city">City:</label><input id="vc-city" type="text" autocomplete="off"></div>
+              <div><label for="vc-state">State/Province:</label><input id="vc-state" type="text" autocomplete="off"></div>
+              <div><label for="vc-postal">Postal Code:</label><input id="vc-postal" type="text" autocomplete="off"></div>
+              <div><label for="vc-country">Country:</label><input id="vc-country" type="text" autocomplete="off"></div>
+              <div><label for="vc-website">Website:</label><input id="vc-website" type="text" autocomplete="off"></div>
+            </div>
+          </div>
+
+          <div class="field-group" data-for="bulk" hidden>
+            <label for="bulk">Payloads (one QR code per line):</label>
+            <textarea id="bulk" rows="6" placeholder="https://example.com/page-1&#10;https://example.com/page-2&#10;https://example.com/page-3"></textarea>
+            <p class="hint" id="bulk-count">Up to 50 lines.</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Picture:</h2>
+          <div class="preset-grid" id="presets" aria-label="Example pictures"></div>
+          <div class="upload-row">
+            <label class="upload-btn">
+              <input id="upload" type="file" accept="image/*" hidden>
+              Upload your own
+            </label>
+            <span class="upload-note">Square is best, max 10 MB. Nothing leaves your browser.</span>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Style:</h2>
+          <div class="style-grid" id="styles">
+            <button class="style-card" data-style="centered">
+              <canvas width="150" height="150" aria-hidden="true"></canvas>
+              <strong>Picture in the centre</strong>
+              <span>Classic code, small picture</span>
+            </button>
+            <button class="style-card is-active" data-style="dots">
+              <canvas width="150" height="150" aria-hidden="true"></canvas>
+              <strong>Picture with small dots</strong>
+              <span>Looks best, the picture shows between the dots</span>
+            </button>
+            <button class="style-card" data-style="layered">
+              <canvas width="150" height="150" aria-hidden="true"></canvas>
+              <strong>Picture inside a QR code</strong>
+              <span>Eye-catching and unmistakably a QR code</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="slider-head">
+            <label for="scannability">QR Code Block Size:</label>
+            <output id="scannability-value">50</output>
+          </div>
+          <input id="scannability" type="range" min="0" max="100" step="1" value="50">
+          <div class="slider-labels"><small>Fancy (looking finest)</small><small>Classic (best scannable)</small></div>
+
+          <div class="slider-head mt">
+            <label for="scale">Scale your picture:</label>
+            <output id="scale-value">1.0×</output>
+          </div>
+          <input id="scale" type="range" min="0.2" max="1.8" step="0.1" value="1">
+          <div class="slider-labels"><small>Smaller</small><small>Larger</small></div>
+        </div>
+      </section>
+
+      <section class="preview-col" aria-label="Preview">
+        <div class="preview-card">
+          <canvas id="preview" width="666" height="666" aria-label="QR code preview"></canvas>
+          <p class="preview-meta" id="preview-meta">Version 3 · 29×29 modules · error correction H</p>
+          <div class="downloads" id="single-downloads">
+            <button class="btn primary" id="dl-png">Download PNG</button>
+            <div class="row">
+              <button class="btn" id="dl-highres">High-res PNG <small>4000×4000</small></button>
+              <button class="btn" id="dl-svg">SVG <small>vector</small></button>
+            </div>
+          </div>
+          <div class="bulk-results" id="bulk-results" hidden></div>
+          <p class="status" id="status" role="status"></p>
+        </div>
+        <p class="privacy-note">No account, no upload, no watermark. Photos never leave this device.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>PhotoQR — a local-first picture QR code generator. Inspired by the halftone QR technique. <a href="https://pictureqrcode.com/" rel="noreferrer">Original product</a>.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/qrcode-generator.js"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
