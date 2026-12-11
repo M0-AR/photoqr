@@ -6,6 +6,8 @@ A local-first picture QR code generator. Pick a photo, choose a link or message,
 
 No account, no upload, no watermark. Uploaded photos never leave the device.
 
+**Live demo:** <https://m0-ar.github.io/photoqr/>
+
 ## Features
 
 - **8 input types** — URL, text, email, phone, SMS, WiFi, vCard 3.0, and bulk (up to 50 codes).
